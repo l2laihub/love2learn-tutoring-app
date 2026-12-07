@@ -148,7 +148,7 @@ serve(async (req: Request) => {
     const resendApiKey = Deno.env.get('RESEND_API_KEY');
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    const appUrl = Deno.env.get('APP_URL') || 'https://app.lovetolearn.site';
+    const appUrl = Deno.env.get('APP_URL') || 'https://dalesson.app';
 
     if (!resendApiKey) {
       throw new Error('RESEND_API_KEY is not configured');
@@ -358,9 +358,9 @@ serve(async (req: Request) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Love to Learn Academy <noreply@app.lovetolearn.site>',
+        from: 'DaLesson <noreply@app.lovetolearn.site>',
         to: [parent.email],
-        subject: `${config.subject} - Love to Learn Academy`,
+        subject: `${config.subject} - DaLesson`,
         html: `
           <!DOCTYPE html>
           <html>
@@ -374,7 +374,7 @@ serve(async (req: Request) => {
 
               <!-- Header -->
               <div style="text-align: center; margin-bottom: 30px;">
-                <h1 style="color: #3D9CA8; margin: 0; font-size: 28px;">Love to Learn Academy</h1>
+                <h1 style="color: #3D9CA8; margin: 0; font-size: 28px;">DaLesson</h1>
                 <p style="color: #4A6572; font-size: 14px; margin-top: 5px;">Payment Reminder</p>
               </div>
 
@@ -448,12 +448,12 @@ serve(async (req: Request) => {
 
               <!-- Footer -->
               <p style="color: #8A9BA8; font-size: 12px; text-align: center;">
-                This is an automated payment reminder from Love to Learn Academy.<br>
+                This is an automated payment reminder from DaLesson.<br>
                 If you have questions about this invoice, please contact your tutor directly.
               </p>
 
               <p style="color: #8A9BA8; font-size: 12px; text-align: center; margin-top: 20px;">
-                &copy; ${new Date().getFullYear()} Love to Learn Academy
+                &copy; ${new Date().getFullYear()} DaLesson
               </p>
             </div>
           </body>

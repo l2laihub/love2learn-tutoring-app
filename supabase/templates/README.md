@@ -1,6 +1,6 @@
-# Love to Learn Academy - Email Templates
+# DaLesson - Email Templates
 
-Custom email templates for Supabase Auth that match the Love to Learn Academy branding.
+Custom email templates for Supabase Auth that match the DaLesson branding.
 
 ## Templates Included
 
@@ -37,9 +37,9 @@ Custom email templates for Supabase Auth that match the Love to Learn Academy br
 
 | Template | Subject |
 |----------|---------|
-| Confirm Signup | `Welcome to Love to Learn Academy - Please Confirm Your Email` |
-| Reset Password | `Reset Your Love to Learn Academy Password` |
-| Magic Link | `Your Love to Learn Academy Sign-In Link` |
+| Confirm Signup | `Welcome to DaLesson - Please Confirm Your Email` |
+| Reset Password | `Reset Your DaLesson Password` |
+| Magic Link | `Your DaLesson Sign-In Link` |
 
 ### Option 2: Via Supabase CLI (config.toml)
 
@@ -52,15 +52,15 @@ double_confirm_changes = true
 enable_confirmations = true
 
 [auth.email.template.confirmation]
-subject = "Welcome to Love to Learn Academy - Please Confirm Your Email"
+subject = "Welcome to DaLesson - Please Confirm Your Email"
 content_path = "./templates/confirm-signup.html"
 
 [auth.email.template.recovery]
-subject = "Reset Your Love to Learn Academy Password"
+subject = "Reset Your DaLesson Password"
 content_path = "./templates/reset-password.html"
 
 [auth.email.template.magic_link]
-subject = "Your Love to Learn Academy Sign-In Link"
+subject = "Your DaLesson Sign-In Link"
 content_path = "./templates/magic-link.html"
 ```
 
