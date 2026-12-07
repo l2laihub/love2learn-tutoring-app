@@ -46,7 +46,7 @@ serve(async (req: Request) => {
     const resendApiKey = Deno.env.get('RESEND_API_KEY');
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    const appUrl = Deno.env.get('APP_URL') || 'https://app.lovetolearn.site';
+    const appUrl = Deno.env.get('APP_URL') || 'https://dalesson.app';
 
     if (!resendApiKey) {
       throw new Error('RESEND_API_KEY is not configured');
@@ -179,7 +179,7 @@ serve(async (req: Request) => {
     }
 
     // Get display name for branding
-    const businessDisplayName = tutorData?.business_name || tutorData?.name || 'Love to Learn Academy';
+    const businessDisplayName = tutorData?.business_name || tutorData?.name || 'DaLesson';
 
     // Generate invitation token (use regenerate for resend to bypass user_id constraint)
     const rpcName = resend ? 'regenerate_parent_invitation' : 'generate_parent_invitation';
@@ -217,7 +217,7 @@ serve(async (req: Request) => {
       body: JSON.stringify({
         from: `${businessDisplayName} <noreply@app.lovetolearn.site>`,
         to: [parentData.email],
-        subject: `You're Invited to ${businessDisplayName} Parent Portal!`,
+        subject: `${businessDisplayName} invited you to DaLesson`,
         html: `
           <!DOCTYPE html>
           <html>
@@ -232,13 +232,13 @@ serve(async (req: Request) => {
               <!-- Header -->
               <div style="text-align: center; margin-bottom: 30px;">
                 <h1 style="color: #3D9CA8; margin: 0; font-size: 28px;">${businessDisplayName}</h1>
-                <p style="color: #4A6572; font-size: 14px; margin-top: 5px;">Parent Portal</p>
+                <p style="color: #4A6572; font-size: 14px; margin-top: 5px;">on DaLesson</p>
               </div>
 
               <!-- Welcome Banner -->
               <div style="background: linear-gradient(135deg, #3D9CA8 0%, #5FB3BC 100%); border-radius: 12px; padding: 30px; margin-bottom: 30px; color: white;">
                 <h2 style="margin: 0 0 10px 0; font-size: 24px;">Welcome, ${parentData.name}!</h2>
-                <p style="margin: 0; opacity: 0.95;">You've been invited to join the ${businessDisplayName} Parent Portal</p>
+                <p style="margin: 0; opacity: 0.95;">${businessDisplayName} invited you to see lessons, payments and messages on DaLesson</p>
               </div>
 
               <!-- Features List -->
