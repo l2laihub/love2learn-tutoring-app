@@ -9,17 +9,6 @@ import { Platform } from 'react-native';
 import type { SubscriptionPlan } from '../lib/stripe';
 
 /**
- * Whether any pricing, plan picker, trial upsell or Stripe link may be shown.
- *
- * Web only. The iOS and Android builds sell nothing in v1, and showing prices
- * or linking to Stripe Checkout from a store build breaks App Store Review
- * Guideline 3.1.1 (digital goods must use In-App Purchase) and Google Play's
- * billing policy. When native IAP ships (RevenueCat, docs/PAYWALL_SETUP.md),
- * replace this with a check for the native purchase flow.
- */
-export const BILLING_UI_ENABLED = Platform.OS === 'web';
-
-/**
  * Master switch for paywall enforcement.
  *
  * When `false` (the default) the subscription system is fully wired but does
@@ -35,6 +24,27 @@ export const BILLING_UI_ENABLED = Platform.OS === 'web';
  * paywall on an App Store build — see docs/PAYWALL_SETUP.md.
  */
 export const PAYWALL_ENABLED = process.env.EXPO_PUBLIC_ENABLE_PAYWALL === 'true';
+
+/**
+ * Whether any pricing, plan picker, trial upsell or Stripe link may be shown.
+ *
+ * Web only, and only once the paywall is on. The iOS and Android builds sell
+ * nothing in v1: showing prices or linking to Stripe Checkout from a store
+ * build breaks App Store Review Guideline 3.1.1 (digital goods must use
+ * In-App Purchase) and Google Play's billing policy. While the paywall is off
+ * the app is free (early access), so web hides pricing too and follows the
+ * same path as the store builds. When native IAP ships (RevenueCat,
+ * docs/PAYWALL_SETUP.md), replace this with a check for the native purchase flow.
+ */
+export const BILLING_UI_ENABLED = Platform.OS === 'web' && PAYWALL_ENABLED;
+
+/**
+ * Whether to show "free during early access" wording.
+ *
+ * Web only: "early access" / "beta" / "trial" wording inside a store build
+ * risks App Store Review Guideline 2.2 (betas and demos belong in TestFlight).
+ */
+export const EARLY_ACCESS_UI = Platform.OS === 'web' && !PAYWALL_ENABLED;
 
 /**
  * Maximum students per plan. Solo is capped; Pro is unlimited.
