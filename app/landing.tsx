@@ -16,7 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, typography, spacing, borderRadius, shadows } from '../src/theme';
 import { useResponsive } from '../src/hooks/useResponsive';
 import { DaLessonMark } from '../src/components/ui';
-import { BILLING_UI_ENABLED } from '../src/config/subscription';
+import { BILLING_UI_ENABLED, EARLY_ACCESS_UI } from '../src/config/subscription';
 
 // Quick benefits
 const quickBenefits = [
@@ -27,7 +27,7 @@ const quickBenefits = [
 
 // Store builds (iOS/Android) sell nothing in v1, so pricing, trial and
 // subscription wording is web-only (App Store Guideline 3.1.1).
-const visibleBenefits = BILLING_UI_ENABLED
+const visibleBenefits = Platform.OS === 'web'
   ? quickBenefits
   : quickBenefits.filter((b) => b.icon !== 'card-outline');
 
@@ -90,7 +90,7 @@ const plans = [
     yearlyPrice: 290, // 2 months free ($348 -> $290)
     description: 'Perfect for tutors just getting started',
     features: [
-      'Up to 20 students',
+      'Up to 25 students',
       'Unlimited lessons',
       'Payment tracking',
       'Parent portal access',
@@ -154,15 +154,26 @@ const faqs = [
   {
     question: 'Is it really free to start?',
     answer: 'Yes! You get full access free for 14 days. No credit card needed to sign up. If you love it, choose a plan to continue. If not, no obligation at all.',
+    showIf: BILLING_UI_ENABLED,
   },
   {
     question: 'Can I cancel anytime?',
     answer: 'Absolutely. Cancel your subscription at any time with no penalties or hidden fees. Your data remains accessible for 30 days after cancellation.',
+    showIf: BILLING_UI_ENABLED,
+  },
+  {
+    question: 'Is DaLesson really free?',
+    answer: 'Yes! DaLesson is free during early access, with every feature included and no credit card needed. Paid plans will come later, and we\'ll let you know well before anything changes.',
+    showIf: EARLY_ACCESS_UI,
+  },
+  {
+    question: 'What happens when paid plans launch?',
+    answer: 'You\'ll get notice before any charges start. Pick a plan to keep going, or stop at any time with no penalties or hidden fees. Your data remains accessible for 30 days after you leave.',
+    showIf: EARLY_ACCESS_UI,
   },
 ];
 
-const BILLING_FAQS = new Set(['Is it really free to start?', 'Can I cancel anytime?']);
-const visibleFaqs = BILLING_UI_ENABLED ? faqs : faqs.filter((f) => !BILLING_FAQS.has(f.question));
+const visibleFaqs = faqs.filter((f) => f.showIf ?? true);
 
 // Animation hook for fade-in effect
 const useFadeIn = (delay: number = 0) => {
@@ -298,6 +309,9 @@ export default function LandingPage() {
               </View>
               {BILLING_UI_ENABLED && (
                 <Text style={styles.trialNote}>Free for 14 days. No credit card required.</Text>
+              )}
+              {EARLY_ACCESS_UI && (
+                <Text style={styles.trialNote}>Free during early access. No credit card required.</Text>
               )}
             </Animated.View>
 
@@ -563,7 +577,7 @@ export default function LandingPage() {
         )}
 
         {/* Testimonials Section (web only until quotes are verified) */}
-        {BILLING_UI_ENABLED && (
+        {Platform.OS === 'web' && (
           <View style={styles.testimonialsSection}>
             <View style={[styles.sectionContent, { maxWidth: containerMaxWidth }]}>
               <Text style={styles.sectionTitle}>Loved by Tutors Everywhere</Text>
@@ -684,6 +698,11 @@ export default function LandingPage() {
             {BILLING_UI_ENABLED && (
               <Text style={styles.ctaNote}>
                 Free for 14 days. No credit card needed. Cancel anytime.
+              </Text>
+            )}
+            {EARLY_ACCESS_UI && (
+              <Text style={styles.ctaNote}>
+                Free during early access. No credit card needed.
               </Text>
             )}
           </View>
